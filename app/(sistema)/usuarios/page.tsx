@@ -72,6 +72,7 @@ export default function Usuarios() {
                                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">ID</th>
                                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Colaborador</th>
                                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">E-mail</th>
+                                    <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">CPF</th>
                                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Status</th>
                                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 text-right">Ações</th>
                                 </tr>
@@ -87,6 +88,9 @@ export default function Usuarios() {
                                         </td>
                                         <td className="px-8 py-5 text-sm font-medium text-slate-500">
                                             {usuario.email}
+                                        </td>
+                                        <td className="px-8 py-5 text-sm font-medium text-slate-500">
+                                            {usuario.cpf}
                                         </td>
                                         <td className="px-8 py-5">
                                             <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${usuario.status === 'ATIVO'

@@ -9,18 +9,27 @@ import axios from "axios"; // Mantemos apenas para usar o axios.isAxiosError no 
 export default function UsuarioForm({ usuarioExistente }: UsuarioFormProps) {
 
     const [usuario, setUsuario] = useState<Usuario>(
-        usuarioExistente || new Usuario(null, '', '', "ATIVO")
+        usuarioExistente ? new Usuario(
+            usuarioExistente.id,
+            usuarioExistente.nome,
+            usuarioExistente.email,
+            usuarioExistente.status,
+            usuarioExistente.cpf || '',
+            usuarioExistente.senha || ''
+        ) : new Usuario(null, '', '', "ATIVO", '', '')
     );
 
     const router = useRouter();
 
-    const handleChange = (campo: 'nome' | 'email', valor: string) => {
+    const handleChange = (campo: 'nome' | 'email' | 'cpf' | 'senha', valor: string) => {
         setUsuario(prev =>
             new Usuario(
                 prev.id,
                 campo === 'nome' ? valor : prev.nome,
                 campo === 'email' ? valor : prev.email,
-                prev.status
+                prev.status,
+                campo === 'cpf' ? valor : prev.cpf,
+                campo === 'senha' ? valor : prev.senha
             )
         );
     };
@@ -90,6 +99,36 @@ export default function UsuarioForm({ usuarioExistente }: UsuarioFormProps) {
                             value={usuario.email}
                             onChange={(e) => handleChange('email', e.target.value)}
                             placeholder="seu@email.com"
+                            className="w-full p-4 rounded-2xl border-none bg-slate-50 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-slate-950 outline-none transition-all text-sm font-medium"
+                        />
+                    </div>
+
+                    {/* Campo: CPF */}
+                    <div className="flex flex-col gap-2">
+                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">
+                            CPF
+                        </label>
+                        <input
+                            required
+                            value={usuario.cpf}
+                            onChange={(e) => handleChange('cpf', e.target.value)}
+                            placeholder="000.000.000-00"
+                            maxLength={14}
+                            className="w-full p-4 rounded-2xl border-none bg-slate-50 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-slate-950 outline-none transition-all text-sm font-medium"
+                        />
+                    </div>
+
+                    {/* Campo: Senha */}
+                    <div className="flex flex-col gap-2">
+                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">
+                            Senha
+                        </label>
+                        <input
+                            type="password"
+                            required={!usuarioExistente}
+                            value={usuario.senha}
+                            onChange={(e) => handleChange('senha', e.target.value)}
+                            placeholder="***********"
                             className="w-full p-4 rounded-2xl border-none bg-slate-50 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-slate-950 outline-none transition-all text-sm font-medium"
                         />
                     </div>
